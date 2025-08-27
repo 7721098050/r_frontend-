@@ -1,0 +1,320 @@
+/* Styles remain unchanged */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-family: 'Poppins', sans-serif;
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --danger-hover: #c82333;
+  --text-color: #343a40;
+  --light-text: #6c757d;
+  --border-color: #dee2e6;
+  --light-bg: #f8f9fa;
+  --white: #ffffff;
+  --border-radius: 8px;
+}
+.invoice-struct-def {
+  font-family: var(--font-family) !important;
+  color: var(--text-color);
+  padding: 20px;
+  background: var(--light-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+  max-width: 1500px;
+  min-height: 590px
+}
+.tabs-container {
+  display: flex;
+  background-color: #e9ecef;
+  border-radius: var(--border-radius);
+  padding: 5px;
+  margin-bottom: 24px;
+}
+.tab-button {
+  flex: 1;
+  padding: 10px 15px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--light-text);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.tab-button:hover {
+  background: rgba(0,0,0,0.05);
+}
+.tab-button.active {
+  background: var(--white);
+  color: var(--primary-color);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.tab-content {
+  background: var(--white);
+  padding: 20px 20px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  min-height: 440px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.config-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-color);
+}
+.config-description {
+  font-size: 14px;
+  color: var(--light-text);
+  margin-bottom: 15px;
+  max-width: 700px;
+}
+.stepper {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.step {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--white);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  position: relative;
+  z-index: 1;
+}
+.step-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #e7f3ff;
+  color: var(--primary-color);
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+.step-content { flex-grow: 1; }
+.step-title { font-size: 16px; font-weight: 600; margin: 0 0 4px 0;}
+.step-description { font-size: 13px; color: var(--light-text); margin: 0; }
+.step-connector {
+  position: absolute;
+  left: 44px;
+  top: 68px;
+  width: 2px;
+  height: 50px;
+  background: linear-gradient(to bottom, #a2cffe, #e7f3ff);
+  z-index: 0;
+}
+.switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+input:checked + .slider { background-color: var(--success-color); }
+input:checked + .slider:before { transform: translateX(22px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+.email-form { display: flex; flex-direction: column; gap: 24px; max-width: 700px; }
+.form-group label { font-weight: 500; margin-bottom: 8px; font-size: 14px; }
+.input-with-icon { display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: var(--border-radius); transition: all 0.2s ease; }
+.input-with-icon:focus-within { border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25); }
+.input-with-icon svg { color: var(--light-text); margin: 0 12px; }
+.form-group input {
+  flex-grow: 1;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  font-family: var(--font-family);
+}
+.form-group small { font-size: 12px; color: var(--light-text); margin-top: 6px; }
+.section-heading { font-size: 20px; font-weight: 600; margin-bottom: 20px; margin-top: 0; }
+.field-table-wrapper {
+  height: 390px;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+.field-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.field-table thead { position: sticky; top: 0; z-index: 10; }
+.field-table th {
+  background: var(--light-bg);
+  font-weight: 600;
+  color: var(--text-color);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 2px solid var(--border-color);
+}
+.field-table tbody tr { transition: background-color 0.2s ease; }
+.field-table tbody tr:hover { background-color: #f1f8ff; }
+.field-table td {
+  /* This is the default border for both editable and read-only */
+  border-bottom: 1px solid var(--border-color);
+  padding: 4px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* Specific styling for TD elements when in read-only mode */
+.field-table tbody tr td {
+  /* Add border for columns */
+  border-right: 1px solid var(--border-color);
+  /* Remove last column border if desired, often looks cleaner */
+  /* &:last-child { border-right: none; } */
+}
+.field-table tbody tr td:first-child {
+  border-left: 1px solid var(--border-color); /* Add left border to first column */
+}
+
+
+.editable-input, .field-table select {
+  width: 100%;
+  font-size: 14px !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+  background-color: transparent;
+  border: 1px solid var(--border-color) !important; /* Default border for editable inputs */
+  border-radius: 4px;
+  outline: none !important;
+  transition: all 0.2s ease;
+  font-family: var(--font-family);
+}
+.editable-input:focus, .field-table select:focus {
+  background: var(--white);
+  border: 1px solid var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.primary-action { background: var(--primary-color); color: var(--white); }
+.primary-action:hover { background: var(--primary-hover); }
+.primary-action:disabled { background: #adb5bd; cursor: not-allowed; }
+.secondary-action { background: #6c757d; color: var(--white); }
+.secondary-action:hover { background: #5a6268; }
+.danger-action { background: var(--danger-color); color: var(--white); }
+.danger-action:hover { background: var(--danger-hover); }
+.delete-btn {
+  background: transparent;
+  color: var(--light-text);
+  border: none;
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.delete-btn:hover { background: #ffebee; color: var(--danger-color); }
+.drag-handle {
+  cursor: grab;
+  text-align: center;
+  color: var(--light-text);
+  padding: 8px;
+}
+.drag-handle:active { cursor: grabbing; }
+.footer-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--border-color); }
+.dialog-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.dialog-box { background: var(--white); padding: 32px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.3); max-width: 450px; }
+.dialog-box p { margin: 0 0 24px 0; font-size: 16px; line-height: 1.5; }
+.dialog-actions button { margin: 0 8px; }
+.readonly-input {
+  width: 100%;
+  border: none; /* No border for the input field itself */
+  background: transparent; /* Transparent background */
+  padding: 8px;
+  font-size: 14px;
+  color: var(--text-color);
+  font-family: var(--font-family);
+}
+
+/* Added specific styles for select elements in the table for consistency */
+.field-table select.editable-input {
+  appearance: none; /* Remove default browser styling */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236c757d'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  padding-right: 30px !important; /* Make space for the custom arrow */
+}
+
+/* Ensure the .form-group input also gets a border when focused for consistency with editable-input */
+.form-group input:focus {
+  border: 1px solid var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Updated widths for LLM column and redistributed other widths */
+.field-table thead tr th:nth-child(7), /* Use LLM TH (editable table) */
+.field-table tbody tr td:nth-child(7) { /* Use LLM TD (editable table) */
+    width: 12%;
+}
+
+.field-table thead tr th:nth-child(8) { /* Del TH (editable table) */
+    width: 5%;
+}
+
+.field-table thead tr th:nth-child(9) { /* Drag TH (editable table) */
+    width: 5%;
+}
+
+/* Read-only table view widths */
+.field-table thead tr th:nth-child(7) { /* LLM TH (read-only table) */
+    width: 12%;
+}
+.field-table tbody tr td:nth-child(7) { /* LLM TD (read-only table) */
+    width: 12%;
+}
+
+/* Adjusted other column widths to accommodate the LLM column change */
+.field-table thead tr th:nth-child(1), /* Sr. */
+.field-table tbody tr td:nth-child(1) {
+    width: 5%;
+}
+.field-table thead tr th:nth-child(2), /* Field Name */
+.field-table tbody tr td:nth-child(2) {
+    width: 20%;
+}
+.field-table thead tr th:nth-child(3), /* Type */
+.field-table tbody tr td:nth-child(3) {
+    width: 10%;
+}
+.field-table thead tr th:nth-child(4), /* Parent */
+.field-table tbody tr td:nth-child(4) {
+    width: 12%;
+}
+.field-table thead tr th:nth-child(5), /* Description */
+.field-table tbody tr td:nth-child(5) {
+    width: 28%;
+}
+.field-table thead tr th:nth-child(6), /* Reconcile */
+.field-table tbody tr td:nth-child(6) {
+    width: 8%;
+}

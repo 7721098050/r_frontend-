@@ -1,0 +1,269 @@
+/* AdvancedFilterModal.css */
+
+/* Import Poppins font from Google Fonts (add this at the very top of your CSS file) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+
+/* Add this to your global stylesheet or to :root if not already present */
+html, body {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif; /* Apply Poppins globally */
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* Ensure Poppins is applied to all elements within the modal */
+.advanced-filter-panel,
+.advanced-filter-panel input,
+.advanced-filter-panel select,
+.advanced-filter-panel button,
+.advanced-filter-panel label,
+.advanced-filter-panel h3 {
+  font-family: 'Poppins', sans-serif;
+}
+
+
+/* MODAL OVERLAY for Advanced Filters */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Prevent scrolling on the body when modal is open */
+}
+
+/* ADVANCED FILTER PANEL */
+.advanced-filter-panel {
+  background: linear-gradient(180deg, #ffffff 0%, var(--gray-50) 100%);
+  padding: var(--spacing-2xl); /* Consistent padding around the content */
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid var(--gray-200);
+  z-index: 1000;
+  width: 90%;
+  max-width: 800px;
+  animation: scaleIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh; /* Adjust as needed, but give some breathing room */
+  overflow-y: auto; /* Enable vertical scrolling for the panel if content overflows */
+  overflow-x: hidden; /* Prevent horizontal scrolling for the panel */
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.advanced-filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--gray-200);
+  flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+.advanced-filter-header h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.advanced-filter-header .close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--gray-500);
+  transition: color 0.2s ease;
+}
+
+.advanced-filter-header .close-btn:hover {
+  color: var(--gray-700);
+}
+
+.advanced-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Adjusted minmax for better fit */
+  gap: var(--spacing-lg) var(--spacing-xl); /* Adjusted gap for more spacing */
+  margin-bottom: var(--spacing-xl);
+  flex-grow: 1; /* Allow the grid to take available vertical space */
+  overflow-y: auto; /* Enable vertical scrolling for the grid content */
+  overflow-x: hidden; /* Prevent horizontal scrolling within the grid */
+  padding-right: var(--spacing-md); /* Space for scrollbar */
+}
+
+/* Custom scrollbar for advanced-filters-grid */
+.advanced-filters-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.advanced-filters-grid::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: 4px;
+}
+
+.advanced-filters-grid::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 4px;
+}
+
+.advanced-filters-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md); /* Increased gap between label and input */
+}
+
+.filter-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-group input,
+.filter-group select {
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-300);
+  background: white;
+  color: var(--gray-800);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  outline: none;
+  border-color: var(--primary-600);
+  box-shadow:
+    0 0 0 3px rgba(79, 70, 229, 0.1),
+    var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.filter-group input::placeholder {
+  color: var(--gray-400);
+  font-weight: 400;
+  font-family: 'Poppins', sans-serif; /* Added Poppins font to placeholders */
+}
+
+.advanced-filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-lg); /* Increased gap between buttons */
+  padding-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-sm); /* Add some padding at the bottom */
+  border-top: 1px solid var(--gray-200);
+  flex-shrink: 0; /* Prevent actions from shrinking */
+  position: sticky; /* Make action buttons sticky */
+  bottom: 0; /* Stick to the bottom */
+  background-color: var(--gray-50); /* Match panel background or slightly darker */
+  width: 100%; /* Ensure it spans full width */
+  box-sizing: border-box; /* Include padding in width calculation */
+  /* Add shadow for lift effect if desired: box-shadow: 0 -2px 5px rgba(0,0,0,0.05); */
+}
+
+.advanced-filter-actions .clear-btn {
+  background: transparent;
+  border: 1px solid var(--gray-400);
+  color: var(--gray-600);
+  box-shadow: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.advanced-filter-actions .clear-btn:hover {
+  background: var(--gray-100);
+  color: var(--gray-800);
+  border-color: var(--gray-500);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.advanced-filter-actions .apply-btn {
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+  color: white;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.advanced-filter-actions .apply-btn:hover {
+  background: var(--primary-700);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Filter Button (outside modal, for toggling) */
+.filter-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0.6rem 1rem;
+  background-color: var(--primary-600);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.filter-toggle-btn:hover {
+  background-color: var(--primary-700);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.filter-toggle-btn svg {
+  transition: transform 0.2s ease;
+}
+
+/* Accessibility */
+.filter-toggle-btn:focus-visible,
+.advanced-filter-actions .apply-btn:focus-visible,
+.advanced-filter-actions .clear-btn:focus-visible {
+  outline: 2px solid var(--primary-600);
+  outline-offset: 2px;
+}

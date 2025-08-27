@@ -1,0 +1,375 @@
+/* TableComponent.css */
+
+/* Added a container for overall table component styling */
+.table-component-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Ensure it takes full height of its parent */
+}
+
+/* ===== TABLE STYLING ===== */
+.table-container {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-lg);
+  background: white;
+  flex: 1; /* MODIFIED: Enable both vertical and horizontal scrolling on the container */
+  overflow: auto;
+  max-height: 400px; /* Adjusted max height */
+  margin-top: var(--spacing-md); /* Add margin top to separate from filters */
+}
+
+/* Custom scrollbar */
+.table-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px; /* Height for horizontal scrollbar */
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: var(--gray-100);
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+.queue-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 0.8rem; /* REDUCED FONT SIZE */
+}
+
+.queue-table thead {
+  background: linear-gradient(135deg, var(--gray-50), var(--gray-100));
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.queue-table th {
+  padding: 0.8rem 0.5rem; /* REDUCED PADDING */
+  text-align: left;
+  font-weight: 600;
+  color: var(--gray-700);
+  text-transform: uppercase;
+  font-size: 0.7rem; /* REDUCED HEADER FONT SIZE */
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--gray-200);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  position: relative;
+  /* MODIFIED: Prevent header content from wrapping */
+  white-space: nowrap;
+}
+
+.queue-table th:hover {
+  background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
+}
+
+.queue-table th::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary-600);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.queue-table th:hover::after {
+  transform: scaleX(1);
+}
+
+.queue-table th,
+.queue-table td {
+  border: 1px solid var(--gray-200);
+}
+
+.queue-table {
+  border: 1px solid var(--gray-300);
+}
+
+.queue-table td {
+  padding: 0.8rem 0.5rem; /* REDUCED PADDING */
+  border-bottom: 1px solid var(--gray-200);
+  color: var(--gray-700);
+  vertical-align: middle;
+}
+
+.queue-table tbody tr {
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.queue-table tbody tr:hover {
+  background: linear-gradient(
+    135deg,
+    var(--primary-50),
+    rgba(79, 70, 229, 0.02)
+  );
+}
+
+.queue-table tbody tr:nth-child(even) {
+  background: rgba(249, 250, 251, 0.5);
+}
+
+/* --- Column Filters in Header (New Row) --- */
+.queue-table .th-content {
+  display: flex;
+  flex-direction: column; /* Stack header text and filter input */
+  align-items: flex-start; /* Align content to the left */
+  gap: 5px; /* Space between text and input */
+  width: 100%;
+}
+
+.queue-table .th-content > div:first-child {
+  /* This targets the div containing the icon and column name */
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-content: space-between; /* Push sort arrow to the right if needed */
+  width: 100%;
+}
+
+.queue-table .th-content .column-filter-row {
+  /* New row for filter input */
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+/* MODIFIED: Combined input styles to ensure padding is correctly applied */
+.queue-table .th-content .column-filter-row input,
+.queue-table .th-content .column-filter-row select {
+  width: 100%;
+  padding: 0.4rem 25px 0.4rem 0.6rem; /* Adjusted right padding to make room for the clear button */
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem; /* REDUCED FONT SIZE */
+  background-color: white;
+  color: var(--gray-700);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06); /* Inset shadow for depth */
+  font-family: 'Poppins', sans-serif; /* MODIFIED: Set the font to Poppins */
+}
+
+/* New wrapper and button for the filter input to correctly position the 'X' */
+.text-filter-wrapper,
+.date-filter-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.clear-filter-btn {
+  position: absolute;
+  top: 50%;
+  right: 5px; /* Pushed the button to the right */
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--gray-400);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  z-index: 10;
+}
+
+.clear-filter-btn:hover {
+  color: var(--gray-600);
+}
+
+/* MODIFIED: Style the placeholder text */
+.queue-table .th-content .column-filter-row input::placeholder {
+  font-family: 'Poppins', sans-serif;
+  color: var(--gray-400); /* Optional: Adjust placeholder color */
+}
+
+/* Add vendor prefixes for cross-browser compatibility with placeholders */
+.queue-table .th-content .column-filter-row input::-webkit-input-placeholder { /* Edge, Chrome, Safari */
+  font-family: 'Poppins', sans-serif;
+  color: var(--gray-400);
+}
+
+.queue-table .th-content .column-filter-row input:-ms-input-placeholder { /* Internet Explorer 10-11 */
+  font-family: 'Poppins', sans-serif;
+  color: var(--gray-400);
+}
+
+.queue-table .th-content .column-filter-row input::-ms-input-placeholder { /* Microsoft Edge */
+  font-family: 'Poppins', sans-serif;
+  color: var(--gray-400);
+}
+
+
+.queue-table .th-content .column-filter-row input:focus,
+.queue-table .th-content .column-filter-row select:focus {
+  outline: none;
+  border-color: var(--primary-600);
+  box-shadow:
+    0 0 0 2px rgba(79, 70, 229, 0.1),
+    inset 0 1px 2px rgba(0, 0, 0, 0.06); /* Enhanced focus shadow */
+}
+
+
+.queue-table .th-content .column-filter-row input:focus,
+.queue-table .th-content .column-filter-row select:focus {
+  outline: none;
+  border-color: var(--primary-600);
+  box-shadow:
+    0 0 0 2px rgba(79, 70, 229, 0.1),
+    inset 0 1px 2px rgba(0, 0, 0, 0.06); /* Enhanced focus shadow */
+}
+
+.queue-table .th-content .column-filter-row .lucide {
+  /* For Search icon */
+  position: absolute;
+  left: 8px;
+  color: var(--gray-400);
+  font-size: 14px;
+}
+
+/* ===== PAGINATION ===== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.pagination button {
+  background: white;
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  min-width: 44px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.pagination button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(79, 70, 229, 0.1),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: var(--primary-50);
+  border-color: var(--primary-300);
+  color: var(--primary-700);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.pagination button:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.pagination .page-btn.active {
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+  color: white;
+  border-color: var(--primary-600);
+  box-shadow: var(--shadow-md);
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== RESPONSIVE DESIGN FOR TABLE ===== */
+@media (max-width: 768px) {
+  .table-container {
+    /* MODIFIED: Horizontal scrolling is now handled by the base class */
+    max-height: 300px; /* Adjust max height for smaller screens if needed */
+  }
+
+  .queue-table {
+    min-width: 900px; /* Ensure table is scrollable if content overflows */
+  }
+}
+
+@media (max-width: 480px) {
+  .queue-table {
+    min-width: 700px; /* Even smaller min-width for very small screens */
+  }
+
+  .queue-table th,
+  .queue-table td {
+    padding: 0.6rem 0.4rem; /* Further reduce cell padding */
+  }
+
+  .pagination button {
+    padding: 0.5rem 0.6rem;
+    min-width: 38px;
+  }
+}
+
+/* ===== PRINT STYLES FOR TABLE ===== */
+@media print {
+  .table-component-container {
+    box-shadow: none;
+    border: 1px solid var(--gray-300);
+  }
+
+  .pagination {
+    display: none;
+  }
+
+  .table-container {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* New CSS for status badges and toggles */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.status-badge.active {
+  background-color: var(--success-500);
+  color: #ffffff;
+}
+
+.status-badge.inactive {
+  background-color: var(--error-500);
+  color: #ffffff;
+}

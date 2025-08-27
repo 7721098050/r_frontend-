@@ -1,0 +1,657 @@
+/* src/components/styles/reports.css */
+
+/* Variables for consistent styling - feel free to adjust */
+:root {
+  /* Color Palette */
+  --primary-color: #4f46e5; /* Indigo-600 */
+  --primary-light: #6366f1; /* Indigo-500 */
+  --primary-dark: #4338ca; /* Indigo-700 */
+  --secondary-color: #10b981; /* Emerald-500 */
+  --accent-color: #f59e0b; /* Amber-500 */
+
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+  --red-500: #ef4444;
+  --green-500: #22c55e;
+  --yellow-500: #eab308;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 8px 10px rgba(0, 0, 0, 0.04);
+
+  /* Added for consistent primary color usage in backgrounds */
+  --primary-color-20: rgba(79, 70, 229, 0.2);
+  --primary-color-40: rgba(79, 70, 229, 0.4);
+}
+
+/* --- General Page Layout --- */
+.reports-page {
+  padding: var(--spacing-xl);
+  background-color: var(--gray-50);
+  /* Use flexbox for the main layout to ensure content fills available space */
+  display: flex;
+  flex-direction: column;
+  /* Occupy full viewport height minus any header/footer */
+  min-height: calc(
+    100vh - var(--header-height, 0px)
+  ); /* Assume --header-height is defined globally or 0 */
+  box-sizing: border-box; /* Include padding in the element's total width and height */
+  overflow: hidden; /* Prevent body scroll if content grows too much, let inner components scroll */
+  gap: var(--spacing-xl); /* Consistent gap between major sections */
+}
+
+/* --- Queue Header (Main Page Title) --- */
+.queue-header {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+/* --- Summary Cards --- */
+.summary-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  flex-shrink: 0; /* Prevent shrinking when space is tight */
+}
+
+.summary-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  padding: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  height: 90px; /* Slightly taller for better visual */
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--gray-300);
+}
+
+.card-icon-background {
+  width: 56px; /* Slightly larger icon background */
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-size: 0.95rem; /* Slightly larger font */
+  font-weight: 600;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-value {
+  font-size: 2.5rem; /* Larger value font */
+  font-weight: 700;
+  color: var(--gray-900);
+  line-height: 1;
+}
+
+/* NEW: Detailed Summary Container */
+.detailed-summary-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+  flex-shrink: 0;
+}
+
+.summary-section {
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.summary-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--gray-100);
+  margin-bottom: var(--spacing-sm);
+}
+
+.summary-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Adjust min-width for items */
+  gap: var(--spacing-sm) var(--spacing-md);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--spacing-sm);
+  background-color: var(--gray-50);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+  transition: all 0.2s ease;
+}
+
+.summary-item:hover {
+  background-color: var(--gray-100);
+  border-color: var(--primary-color-20);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-item .item-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gray-600);
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Space for the status dot */
+}
+
+.summary-item .item-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-top: 4px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.loading-state-small, .empty-state-small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  padding: var(--spacing-md);
+  grid-column: 1 / -1; /* Span across all columns in the grid */
+}
+
+
+/* --- Tab Navigation --- */
+.tab-navigation {
+  display: flex;
+  justify-content: center; /* Align tabs to the center */
+  margin-top: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--gray-200);
+  gap: 0; /* Remove gap between buttons */
+  position: relative;
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+.tab-navigation .tab-button {
+  background: transparent;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap; /* Prevent text wrapping */
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0; /* Rounded top corners */
+  margin-bottom: -1px; /* Overlap border */
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.tab-navigation .tab-button:hover:not(.active) {
+  color: var(--primary-light);
+  background-color: var(--gray-50); /* Light hover background */
+}
+
+.tab-navigation .tab-button.active {
+  color: var(--primary-color);
+  border-bottom: 3px solid var(--primary-color); /* Highlight active tab */
+  background-color: white;
+  box-shadow: var(--shadow-sm);
+  z-index: 1; /* Bring active tab to front */
+}
+
+/* Styles for the circular status count badge */
+.status-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px; /* Ensures a minimum circular size */
+  height: 24px;
+  border-radius: 50%; /* Makes it circular */
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 8px; /* Space from the tab text */
+  transition: all 0.2s ease;
+  padding: 0 6px; /* Adjust padding for numbers */
+  box-sizing: border-box; /* Includes padding in the element's total width and height */
+  color: white; /* Default text color for the badge */
+}
+
+/* Default (inactive) background color for all status counts */
+.tab-button .status-count {
+  background-color: var(--gray-400); /* A neutral gray for inactive tabs */
+}
+
+/* Specific background colors for active tab counts */
+.tab-button.active .status-count {
+  background-color: var(--primary-color); /* Primary color for active counts */
+}
+
+/* --- Tab Content Wrapper --- */
+.tab-content {
+  background-color: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* ALLOWS TAB CONTENT TO TAKE REMAINING VERTICAL SPACE */
+  overflow: hidden; /* Important: Hide overflow on the tab content itself */
+}
+
+/* --- Queue Header Controls (Inside Tab Content) --- */
+.queue-header-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-sm) 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+.queue-header-controls .actions-group {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.queue-header-controls .filter-toggle-btn,
+.queue-header-controls .download-csv-btn {
+  background-color: var(--gray-100);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transition: all 0.2s ease;
+}
+
+.queue-header-controls .filter-toggle-btn:hover,
+.queue-header-controls .download-csv-btn:hover {
+  background-color: var(--gray-200);
+  border-color: var(--gray-400);
+}
+
+.queue-header-controls .download-csv-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--gray-100);
+  border-color: var(--gray-200);
+}
+
+/* --- Active Filters --- */
+.active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-sm);
+  background-color: var(--primary-color-20); /* Light primary background */
+  border-radius: var(--radius-md);
+  border: 1px solid var(--primary-color-40); /* Light primary border */
+  color: var(--primary-dark);
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+.active-filters-label {
+  font-weight: 600;
+  margin-right: var(--spacing-sm);
+}
+
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.filter-tag {
+  background-color: var(--primary-color); /* Primary color for tags */
+  color: white;
+  padding: 0.3rem 0.8rem;
+  padding-right: 0.4rem; /* More space for the close button */
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.filter-tag button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.filter-tag button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.clear-all-tag {
+  background-color: var(--red-500);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transition: background-color 0.2s ease;
+}
+
+.clear-all-tag:hover {
+  background-color: var(--red-600);
+}
+
+
+/* --- Status Badge (General) --- */
+.status-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.status-dot-label {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--gray-400); /* A neutral dot for the label */
+  margin-right: var(--spacing-xs);
+}
+
+/* --- Status Tracker (Dots & Lines) --- */
+.status-tracker {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.tracker-step {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.tracker-step .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--gray-300);
+  transition: background-color 0.3s ease;
+}
+
+.tracker-step .dot.filled {
+  background-color: var(--primary-color);
+}
+
+.tracker-step .line {
+  flex-grow: 1;
+  height: 2px;
+  background-color: var(--gray-200);
+  margin: 0 4px;
+  transition: background-color 0.3s ease;
+  width: 20px; /* Fixed width for the line */
+}
+
+.tracker-step .line.active {
+  background-color: var(--primary-color);
+}
+
+.tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: max-content;
+  background-color: var(--gray-800);
+  color: #fff;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Position above the dot */
+  left: 50%;
+  margin-left: -50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.tooltip-wrapper:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* --- Action Buttons (View/Download) --- */
+.action-buttons {
+  display: flex;
+  gap: var(--spacing-sm);
+  /* This ensures the buttons themselves have spacing */
+}
+
+/* NEW: Increase width of the action column header and cells */
+.queue-table th:last-child,
+.queue-table td:last-child {
+  width: 120px; /* Adjust this value as needed, e.g., 100px, 150px */
+  min-width: 120px; /* Ensures it doesn't shrink too much */
+  text-align: center; /* Center the buttons within the column */
+}
+
+.icon-action-btn {
+  background: none;
+  border: 1px solid var(--gray-300);
+  color: var(--gray-600);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.icon-action-btn:hover {
+  background-color: var(--gray-100);
+  border-color: var(--gray-400);
+  color: var(--gray-800);
+}
+
+.icon-action-btn.view-btn:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.icon-action-btn.download-btn:hover {
+  color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+/* --- Pagination --- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(
+    --spacing-md
+  ); /* Adjusted margin to be less, as table-container fills space */
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--gray-100);
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+.pagination button {
+  background-color: white;
+  border: 1px solid var(--gray-300);
+  color: var(--gray-700);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled):not(.active) {
+  background-color: var(--gray-100);
+  border-color: var(--gray-400);
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--gray-50);
+}
+
+.pagination button.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.pagination button.active:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+/* --- Loader and Empty States --- */
+.loading-state-container,
+.empty-state-container {
+  text-align: center;
+  padding: var(--spacing-xxl);
+  color: var(--gray-500);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  font-size: 1.1rem;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .reports-page {
+    padding: var(--spacing-lg);
+  }
+
+  .summary-cards-container,
+  .detailed-summary-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* This rule is for advanced-filters-grid which is moved, keep it here if it's general grid behavior */
+  .advanced-filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .queue-header-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+
+  .queue-header-controls .actions-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .queue-table {
+    min-width: 600px; /* Adjust min-width for smaller screens if necessary */
+  }
+
+  /* This rule is for advanced-filter-panel which is moved, keep it here if it's general modal behavior, but it should be in AdvancedFilterModal.css */
+  .advanced-filter-panel.expanded {
+    max-height: 80vh; /* Allow it to take more screen height on small devices */
+  }
+}

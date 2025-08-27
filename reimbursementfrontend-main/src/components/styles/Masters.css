@@ -1,0 +1,575 @@
+/* src/components/styles/Masters.css */
+
+/* Import Poppins font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Color Palette */
+    --primary-600: #4f46e5;
+    --primary-700: #4338ca;
+    --primary-50: #eef2ff;
+    --primary-100: #e0e7ff;
+    --primary-200: #c7d2fe;
+    --primary-300: #a5b4fc;
+
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+
+    --success-500: #10b981;
+    --success-600: #059669;
+    --warning-500: #f59e0b;
+    --error-500: #ef4444;
+    --error-600: #dc2626;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Main container for the Masters page */
+.masters-page-container {
+    padding: var(--spacing-lg);
+    background-color: var(--gray-100);
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page header styling */
+.masters-header {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Card styling for forms and sections */
+.card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xs);
+    border: 1px solid var(--gray-200);
+}
+
+/* Form grid layout */
+.form-grid {
+    display: grid;
+    /* Three equal columns for key, file, description */
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto; /* Two rows: one for labels/inputs, one for button */
+    grid-template-areas:
+        "key-area file-area description-area"
+        "button-area button-area button-area"; /* Button spans all columns */
+    gap: var(--spacing-md); /* Gap between grid items */
+    align-items: start; /* Align items to the start of their grid area */
+}
+
+/* Form group (label + input) */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs); /* Gap between label and input */
+    min-height: 70px; /* Ensure minimum height for consistent vertical alignment */
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: var(--spacing-xs);
+}
+
+.form-group input[type="text"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    color: var(--gray-800);
+    background-color: white;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="file"]:focus {
+    outline: none;
+    border-color: var(--primary-600);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* File input specific styling */
+.form-group input[type="file"] {
+    cursor: pointer;
+    padding: 0.5rem 0.75rem; /* Adjust padding for file input */
+}
+
+.form-group input[type="file"]::-webkit-file-upload-button {
+    visibility: hidden;
+}
+
+.form-group input[type="file"]::before {
+    content: 'Choose File';
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
+    color: var(--primary-700);
+    border: 1px solid var(--primary-200);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 1rem;
+    outline: none;
+    white-space: nowrap;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-right: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.form-group input[type="file"]:hover::before {
+    background: linear-gradient(135deg, var(--primary-100), var(--primary-200));
+    border-color: var(--primary-300);
+}
+
+.form-group input[type="file"]:active::before {
+    background: var(--primary-200);
+}
+
+/* Assign grid areas to specific form groups */
+.form-group.key-group {
+    grid-area: key-area;
+}
+
+.form-group.file-upload-group {
+    grid-area: file-area;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Align content to the start vertically */
+    align-items: flex-start; /* Align items to the start horizontally */
+    height: 100%; /* Ensure it takes full height of its grid area */
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.form-group.description-group {
+    grid-area: description-area;
+}
+
+.form-group.upload-button-group {
+    grid-area: button-area;
+    display: flex; /* Use flexbox for button alignment */
+    flex-direction: column; /* Stack buttons vertically */
+    align-items: center; /* Center buttons horizontally */
+    gap: var(--spacing-md); /* Gap between buttons */
+    padding-top: var(--spacing-md); /* Add some padding above buttons */
+}
+
+
+/* Upload button */
+.upload-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Prevent text wrapping */
+    width: auto; /* Allow button to size naturally */
+    min-width: 150px; /* Ensure a minimum width for consistency */
+}
+
+.upload-button:hover {
+    background: var(--primary-700);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.upload-button:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.upload-button svg {
+    margin-right: 0.5rem;
+}
+
+.upload-button:disabled {
+    background: var(--gray-400);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.7; /* Visually indicate disabled state */
+}
+
+/* Cancel button for edit mode */
+.cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background-color: transparent;
+    border: 1px solid var(--gray-300);
+    color: var(--gray-700);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    width: auto; /* Allow button to size naturally */
+    min-width: 150px; /* Match upload button width */
+}
+
+.cancel-button:hover {
+    background-color: var(--gray-100);
+    border-color: var(--gray-400);
+    color: var(--gray-800);
+}
+
+/* Current and Selected file text */
+.current-file-text, .selected-file-text {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-top: var(--spacing-xs);
+    word-break: break-all; /* Allow long file names to wrap */
+}
+
+
+/* Masters List Header */
+.masters-list-header {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--spacing-xl); /* Add padding to separate from form */
+}
+
+/* Advanced Filter Toggle Button */
+.filter-toggle-btn { /* Renamed from filter-toggle-button to match Masters.js */
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background-color: white;
+    color: var(--gray-700);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.filter-toggle-btn:hover {
+    background-color: var(--gray-50);
+    border-color: var(--gray-400);
+    color: var(--gray-800);
+}
+
+.filter-toggle-btn svg {
+    margin-right: 0.5rem;
+}
+
+.filter-toggle-btn .chevron-icon {
+    margin-left: 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+.filter-toggle-btn .chevron-icon.rotate {
+    transform: rotate(180deg);
+}
+
+/* --- Modal Backdrop for Advanced Filter --- */
+/* Corrected class name from .modal-overlay to .modal-backdrop to match JS component */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6); /* Darker, more prominent overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it's on top of most content */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Corrected class name from .modal-overlay.visible to .modal-backdrop.visible */
+.modal-backdrop.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* --- Advanced Filter Panel (as a Modal) --- */
+.advanced-filter-panel {
+    background-color: white;
+    border-radius: var(--radius-xl); /* More rounded corners for a modal look */
+    box-shadow: var(--shadow-2xl); /* Stronger shadow for depth */
+    padding: var(--spacing-2xl); /* More padding */
+    max-width: 650px; /* Slightly wider max width for the modal */
+    width: 90%; /* Responsive width */
+    max-height: 90vh; /* Max height to fit on screen */
+    overflow-y: auto; /* Scroll content if it overflows */
+    transform: translateY(-50px); /* Initial transform for animation */
+    /* Removed opacity: 0; as it's handled by .modal-backdrop.visible .advanced-filter-panel */
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    position: relative; /* For z-index and positioning of close button */
+    z-index: 1001; /* Above backdrop */
+    display: flex; /* Use flexbox for internal layout */
+    flex-direction: column;
+}
+
+/* Animation for the modal itself */
+.modal-backdrop.visible .advanced-filter-panel {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.advanced-filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl); /* Increased margin */
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--gray-200);
+    flex-shrink: 0;
+}
+
+.advanced-filter-header h3 {
+    font-size: 1.5rem; /* Larger title for modal */
+    font-weight: 700;
+    color: var(--gray-800);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.advanced-filter-panel .close-btn {
+    background: var(--gray-100); /* Light background for close button */
+    border: 1px solid var(--gray-300);
+    cursor: pointer;
+    color: var(--gray-600);
+    padding: 0.5rem; /* Increased padding */
+    border-radius: var(--radius-md); /* More rounded */
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.advanced-filter-panel .close-btn:hover {
+    color: var(--gray-800);
+    background-color: var(--gray-200);
+    border-color: var(--gray-400);
+}
+
+/* Corrected class name from .advanced-filters-grid to .advanced-filter-grid */
+.advanced-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjusted min-width for better layout */
+    gap: var(--spacing-xl); /* Increased gap for better spacing in modal */
+    flex-grow: 1; /* Allow grid to take available space within panel */
+    overflow-y: auto; /* Enable internal scrolling for the grid */
+    padding-right: var(--spacing-md); /* Add padding for scrollbar if needed */
+    margin-bottom: var(--spacing-xl); /* Add margin below grid */
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md); /* Slightly increased gap */
+}
+
+.filter-group label {
+    font-size: 0.9rem; /* Slightly larger label font */
+    font-weight: 600;
+    color: var(--gray-700);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    padding: 0.75rem 1rem; /* Increased padding for inputs */
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem; /* Slightly larger input font */
+    color: var(--gray-800);
+    background-color: white;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--primary-600);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); /* Slightly stronger focus shadow */
+}
+
+.advanced-filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    border-top: 1px solid var(--gray-200);
+    padding-top: var(--spacing-xl); /* Increased padding */
+    flex-shrink: 0;
+}
+
+.clear-btn,
+.apply-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem; /* Slightly larger button font */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 120px; /* Ensure buttons have a minimum width */
+}
+
+.clear-btn:hover {
+    background-color: var(--gray-50);
+    border-color: var(--gray-400);
+    color: var(--gray-800);
+}
+
+.apply-btn {
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+    color: white;
+    border: none;
+    box-shadow: var(--shadow-md);
+}
+
+.apply-btn:hover {
+    background: var(--primary-700);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+}
+
+/* Table Actions (View, Download buttons) */
+.table-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.action-icon-button {
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    border: none;
+    color: var(--gray-600); /* Default color for icons */
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.action-icon-button:hover {
+    background-color: var(--gray-100);
+    color: var(--gray-800);
+}
+
+/* Style for disabled action icon buttons */
+.action-icon-button:disabled {
+    opacity: 0.5; /* Reduce opacity to show it's disabled */
+    cursor: not-allowed; /* Change cursor to 'not-allowed' */
+    background-color: transparent; /* Ensure background remains transparent */
+    /* Icons within disabled buttons will inherit color unless explicitly overridden */
+}
+
+/* Prevent body scroll when modal is open */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1023px) { /* Adjust breakpoint for 2-column layout */
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "key-area file-area"
+            "description-area file-area"
+            "button-area button-area";
+    }
+}
+
+@media (max-width: 767px) { /* For smaller screens, revert to single column */
+    .form-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "key-area"
+            "file-area"
+            "description-area"
+            "button-area";
+        align-items: stretch; /* Stretch items to fill column width */
+    }
+    .form-group.upload-button-group {
+        justify-self: stretch; /* Stretch button horizontally */
+    }
+}
+
+@media (max-width: 480px) {
+    .masters-page-container {
+        padding: var(--spacing-sm);
+    }
+
+    .masters-header {
+        font-size: 1.5rem;
+    }
+
+    .masters-list-header {
+        font-size: 1rem;
+    }
+
+    .card {
+        padding: var(--spacing-md);
+    }
+}

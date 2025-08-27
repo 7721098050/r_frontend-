@@ -1,0 +1,728 @@
+/* Your existing CSS styles */
+:root {
+  --sidebar-expanded-width: 270px;
+  --sidebar-collapsed-width: 64px;
+  --navbar-height: 60px;
+  --mobile-nav-height: 65px;
+  --main-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+.app-body {
+  display: flex;
+  min-height: 100vh;
+}
+.app-body.with-navbar {
+  margin-top: var(--navbar-height);
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+.main-content {
+  flex: 1 1 0%;
+  transition: margin-left var(--main-transition);
+  margin-left: var(--sidebar-expanded-width);
+  min-width: 0; /* Ensures content can shrink */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+.main-content.collapsed {
+  margin-left: var(--sidebar-collapsed-width);
+}
+.main-content.full-screen {
+  margin-left: 0;
+}
+
+.content-area {
+  flex: 1;
+  background: #f8f9fa;
+  box-sizing: border-box;
+  width: 100%; /* Ensure content area takes full width available to it */
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Skeleton Loading Styles */
+.skeleton-wrapper {
+  padding: 20px;
+  background: #f8f9fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.skeleton-header {
+  margin-bottom: 30px;
+}
+
+.skeleton-title {
+  width: 250px;
+  height: 32px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.skeleton-subtitle {
+  width: 180px;
+  height: 20px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+  animation-delay: 0.2s;
+}
+.skeleton-subtitle.short {
+  width: 300px; /* Adjust width for the upload page subtitle */
+}
+
+/* Dashboard Skeleton */
+.skeleton-dashboard {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.skeleton-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.skeleton-stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.skeleton-stat-number {
+  width: 80px;
+  height: 36px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.skeleton-stat-label {
+  width: 120px;
+  height: 18px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+  animation-delay: 0.3s;
+}
+
+.skeleton-charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.skeleton-chart-large {
+  height: 300px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-chart-large::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  animation-delay: 0.5s;
+}
+
+.skeleton-chart-small {
+  height: 300px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-chart-small::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  animation-delay: 0.7s;
+}
+
+/* Table Skeleton */
+.skeleton-table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%; /* Ensure table skeleton takes full width */
+  box-sizing: border-box;
+}
+
+.skeleton-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.skeleton-search {
+  width: 250px;
+  height: 40px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 6px;
+}
+
+.skeleton-button {
+  width: 100px;
+  height: 36px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 6px;
+  animation-delay: 0.2s;
+}
+.skeleton-button.medium {
+  width: 150px; /* Adjust width for the upload button */
+}
+
+.skeleton-table-content {
+  padding: 0;
+}
+
+.skeleton-table-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+  padding: 15px 20px;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.skeleton-table-row:last-child {
+  border-bottom: none;
+}
+
+.skeleton-table-cell {
+  height: 20px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+}
+
+.skeleton-table-cell:nth-child(odd) {
+  animation-delay: 0.1s;
+}
+
+.skeleton-table-cell:nth-child(even) {
+  animation-delay: 0.3s;
+}
+
+/* Form Skeleton */
+.skeleton-form {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%; /* Ensure form takes full width up to max-width */
+  box-sizing: border-box;
+}
+
+.skeleton-form-header {
+  margin-bottom: 30px;
+}
+
+.skeleton-form-title {
+  width: 200px;
+  height: 28px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.skeleton-form-subtitle {
+  width: 150px;
+  height: 18px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+  animation-delay: 0.2s;
+}
+
+.skeleton-form-field {
+  margin-bottom: 20px;
+}
+
+.skeleton-form-label {
+  width: 120px;
+  height: 16px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.skeleton-form-input {
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 6px;
+  animation-delay: 0.3s;
+}
+
+.skeleton-form-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* Editor Skeleton */
+.skeleton-editor {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%; /* Ensure editor skeleton takes full width */
+  box-sizing: border-box;
+}
+
+.skeleton-editor-toolbar {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.skeleton-editor-tool {
+  width: 40px;
+  height: 36px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 6px;
+}
+
+.skeleton-editor-tool:nth-child(odd) {
+  animation-delay: 0.1s;
+}
+
+.skeleton-editor-content {
+  display: flex;
+  flex: 1;
+}
+
+.skeleton-editor-sidebar {
+  width: 250px;
+  border-right: 1px solid #e9ecef;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.skeleton-editor-item {
+  height: 24px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.skeleton-editor-item:nth-child(odd) {
+  animation-delay: 0.2s;
+}
+
+.skeleton-editor-main {
+  flex: 1;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.skeleton-editor-document {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 8px;
+  animation-delay: 0.4s;
+}
+
+/* Reports Skeleton */
+.skeleton-reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.skeleton-filters {
+  display: flex;
+  gap: 15px;
+}
+
+.skeleton-filter {
+  width: 120px;
+  height: 36px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 6px;
+}
+
+.skeleton-filter:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.skeleton-filter:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.skeleton-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.skeleton-chart-card {
+  height: 250px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-chart-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.skeleton-chart-card:nth-child(2)::before {
+  animation-delay: 0.2s;
+}
+
+.skeleton-chart-card:nth-child(3)::before {
+  animation-delay: 0.4s;
+}
+
+.skeleton-chart-card:nth-child(4)::before {
+  animation-delay: 0.6s;
+}
+
+/* Default Skeleton */
+.skeleton-default {
+  max-width: 800px;
+  width: 100%; /* Ensure default skeleton takes full width up to max-width */
+  box-sizing: border-box;
+}
+
+.skeleton-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skeleton-content-block {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.skeleton-line {
+  height: 16px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.skeleton-line.medium {
+  width: 70%;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+.skeleton-line:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.skeleton-line:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Upload File Skeleton Styles */
+.skeleton-upload-file {
+  width: 100%;
+  max-width: 800px; /* Adjust max-width as needed */
+  margin: 0 auto; /* Center the skeleton */
+  padding-top: 20px; /* Space from the top */
+  box-sizing: border-box;
+}
+
+.skeleton-upload-box {
+  background: white;
+  border: 2px dashed #e0e0e0;
+  border-radius: 12px;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 250px; /* Approximate height of the upload box */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  position: relative;
+}
+.skeleton-upload-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%; /* Start off-screen to the left */
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2); /* Shimmer effect color */
+  transform: skewX(-20deg);
+  animation: shimmer-effect 1.5s infinite;
+}
+
+@keyframes shimmer-effect {
+  0% {
+    left: -150%;
+  }
+  50% {
+    left: 150%;
+  }
+  100% {
+    left: -150%;
+  }
+}
+
+.skeleton-upload-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 50%; /* Make it a circle */
+  margin-bottom: 10px;
+}
+
+/* NEW: Configuration Table Skeleton Styles */
+.skeleton-config-table {
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.skeleton-config-tabs {
+  display: flex;
+  border-bottom: 1px solid #e9ecef;
+  padding: 15px 20px 0;
+  gap: 15px;
+}
+
+.skeleton-tab {
+  width: 150px; /* Width for each tab */
+  height: 30px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: -1px; /* Overlap border */
+  position: relative;
+  z-index: 1;
+}
+
+.skeleton-tab.active {
+  background: linear-gradient(90deg, #d0d0d0 25%, #c0c0c0 50%, #d0d0d0 75%); /* Slightly darker for active */
+  border-bottom: 2px solid #3b82f6; /* Active tab indicator */
+}
+
+.skeleton-config-content {
+  padding: 20px;
+}
+
+.skeleton-section-title {
+  width: 350px;
+  height: 24px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.skeleton-config-button-wrapper {
+  padding: 20px 0 0;
+  text-align: left; /* Align button to left as per image */
+}
+
+/* Responsive Skeleton Styles */
+@media (max-width: 768px) {
+  .skeleton-wrapper {
+    padding: 15px;
+  }
+
+  .skeleton-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .skeleton-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .skeleton-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skeleton-table-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .skeleton-form {
+    padding: 20px;
+  }
+
+  .skeleton-editor-content {
+    flex-direction: column;
+  }
+
+  .skeleton-editor-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .skeleton-reports-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .skeleton-filters {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .skeleton-config-tabs {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .skeleton-tab {
+    width: 100%; /* Full width tabs on mobile */
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-content,
+  .main-content.collapsed {
+    margin-left: 0;
+  }
+  .sidebar-overlay {
+    display: block;
+  }
+  .sidebar-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .content-area {
+    padding-bottom: var(--mobile-nav-height);
+  }
+}
+
+@media (max-width: 768px) {
+  .content-area {
+    padding: 15px;
+    padding-bottom: calc(var(--mobile-nav-height) + 15px);
+  }
+
+  .loader-text h3 {
+    font-size: 1.2rem;
+  }
+
+  .progress-bar {
+    width: 150px;
+  }
+
+  .spinner {
+    width: 60px;
+    height: 60px;
+  }
+
+  .pulse-ring {
+    width: 60px;
+    height: 60px;
+  }
+
+  .pulse-ring:nth-child(2) {
+    width: 80px;
+    height: 80px;
+    margin: -10px;
+  }
+
+  .pulse-ring:nth-child(3) {
+    width: 100px;
+    height: 100px;
+    margin: -20px;
+  }
+}
